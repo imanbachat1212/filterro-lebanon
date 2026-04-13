@@ -51,6 +51,11 @@ export default function WhyUs() {
             <div className="absolute -bottom-12 -left-12 w-64 h-64 rounded-full bg-white" />
           </div>
 
+          <div className="relative text-center mb-6">
+            <div className="text-2xl font-bold text-white/40 tracking-widest">
+              {isRTL ? 'نقاء RO — نقاء الماء، نقاء الحياة' : 'Naqaa RO — Pure Water, Pure Life'}
+            </div>
+          </div>
           <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             {[
               { num: '500+', label: isRTL ? 'عائلة سعيدة' : 'Happy Families' },

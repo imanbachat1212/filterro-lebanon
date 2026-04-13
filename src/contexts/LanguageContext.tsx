@@ -19,9 +19,9 @@ const translations: Record<string, Record<string, string>> = {
   'nav.cta': { en: 'Free Water Test', ar: 'فحص مجاني' },
 
   // Hero
-  'hero.badge': { en: '🏆 Lebanon\'s Trusted RO Water Specialists', ar: '🏆 متخصصون موثوقون في فلاتر RO بلبنان' },
-  'hero.headline1': { en: 'Pure Water,', ar: 'مياه نقية،' },
-  'hero.headline2': { en: 'Healthy Family', ar: 'عائلة صحية' },
+  'hero.badge': { en: '🏆 نقاء RO | Naqaa RO — Lebanon\'s Trusted Specialists', ar: '🏆 نقاء RO — متخصصون موثوقون في فلاتر المياه بلبنان' },
+  'hero.headline1': { en: 'Pure Water,', ar: 'نقاء الماء،' },
+  'hero.headline2': { en: 'Pure Life', ar: 'نقاء الحياة' },
   'hero.headline3': { en: '— Starting Today', ar: '— ابتداءً من اليوم' },
   'hero.sub': { en: 'Lebanon\'s tap water contains bacteria, heavy metals & chemicals. Protect your family with a professional RO filtration system — installed in just 2-3 hours.', ar: 'مياه الصنبور في لبنان تحتوي على بكتيريا ومعادن ثقيلة ومواد كيميائية. احمِ عائلتك بنظام تصفية RO احترافي — يُركَّب خلال 2-3 ساعات فقط.' },
   'hero.cta1': { en: 'Get Free Water Test', ar: 'احصل على فحص مجاني' },
@@ -159,14 +159,14 @@ const translations: Record<string, Record<string, string>> = {
   'cta.whatsapp': { en: 'Chat on WhatsApp', ar: 'تحدث عبر واتساب' },
 
   // Footer
-  'footer.tagline': { en: 'Providing Lebanese families with the purest water since 2018.', ar: 'نوفر للعائلات اللبنانية أنقى المياه منذ 2018.' },
+  'footer.tagline': { en: 'Pure Water, Pure Life — serving Lebanese families since 2018.', ar: 'نقاء الماء، نقاء الحياة — نخدم العائلات اللبنانية منذ 2018.' },
   'footer.services': { en: 'Services', ar: 'الخدمات' },
   'footer.install': { en: 'Installation', ar: 'التركيب' },
   'footer.maintain': { en: 'Maintenance', ar: 'الصيانة' },
   'footer.replace': { en: 'Filter Replacement', ar: 'تبديل الفلاتر' },
   'footer.contact': { en: 'Contact', ar: 'تواصل' },
   'footer.hours': { en: 'Mon–Sat: 8AM – 7PM', ar: 'الاثنين–السبت: 8ص – 7م' },
-  'footer.copyright': { en: '© 2024 FilterRO Lebanon. All rights reserved.', ar: '© 2024 فلتر RO لبنان. جميع الحقوق محفوظة.' },
+  'footer.copyright': { en: '© 2024 نقاء RO | Naqaa RO Lebanon. All rights reserved.', ar: '© 2024 نقاء RO لبنان. جميع الحقوق محفوظة.' },
   'footer.whatsapp': { en: 'WhatsApp', ar: 'واتساب' },
 
   // WhatsApp
@@ -190,14 +190,14 @@ const LanguageContext = createContext<LanguageContextType>({
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
-    const stored = localStorage.getItem('filterro-lang') as Lang | null
+    const stored = localStorage.getItem('naqaaro-lang') as Lang | null
     return stored === 'ar' ? 'ar' : 'en'
   })
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang)
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr')
-    localStorage.setItem('filterro-lang', lang)
+    localStorage.setItem('naqaaro-lang', lang)
   }, [lang])
 
   const setLang = (l: Lang) => setLangState(l)

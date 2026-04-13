@@ -77,6 +77,9 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className={`text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6 ${isRTL ? 'font-arabic' : ''}`}
         >
+          <span className="block text-3xl md:text-4xl lg:text-5xl font-bold text-white/60 tracking-widest mb-2">
+            {isRTL ? 'نقاء RO' : 'Naqaa RO'}
+          </span>
           <span className="block">{t('hero.headline1')}</span>
           <span className="block bg-gradient-to-r from-sky-300 to-emerald-300 bg-clip-text text-transparent">
             {t('hero.headline2')}

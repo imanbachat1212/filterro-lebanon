@@ -16,10 +16,15 @@ export default function Footer() {
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center shadow-lg">
                 <Droplets className="w-5 h-5 text-white" />
               </div>
-              <span className={`font-extrabold text-xl ${isRTL ? 'font-arabic' : ''}`}>
-                {isRTL ? 'فلتر RO لبنان' : 'FilterRO Lebanon'}
-              </span>
+              <div>
+                <span className="font-extrabold text-xl font-arabic">{'نقاء RO'}</span>
+                <span className="text-slate-400 text-sm ms-1">Lebanon</span>
+              </div>
             </div>
+            <p className="text-sky-400 text-sm font-semibold mb-1 font-arabic">
+              نقاء الماء، نقاء الحياة
+            </p>
+            <p className="text-slate-500 text-xs italic mb-3">Pure Water, Pure Life</p>
             <p className={`text-slate-400 text-sm leading-relaxed mb-6 max-w-xs ${isRTL ? 'font-arabic text-right' : ''}`}>
               {t('footer.tagline')}
             </p>
