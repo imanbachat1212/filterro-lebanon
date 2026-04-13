@@ -4,14 +4,14 @@ import { MapPin, Check } from 'lucide-react'
 import { useLang } from '../contexts/LanguageContext'
 
 const areas = [
-  { en: 'Beirut & Greater Beirut', ar: 'بيروت والضاحية', icon: '🏙️' },
-  { en: 'Tripoli & North Lebanon', ar: 'طرابلس وشمال لبنان', icon: '🏛️' },
-  { en: 'Sidon & South Lebanon', ar: 'صيدا وجنوب لبنان', icon: '⚓' },
-  { en: 'Jounieh & Keserwan', ar: 'جونية وكسروان', icon: '⛵' },
-  { en: 'Zahle & Bekaa Valley', ar: 'زحلة والبقاع', icon: '🌿' },
-  { en: 'Batroun & North Coast', ar: 'البترون والساحل الشمالي', icon: '🌊' },
-  { en: 'Chouf & Aley', ar: 'الشوف وعاليه', icon: '🌲' },
-  { en: 'Nabatieh & Tyre', ar: 'النبطية وصور', icon: '🏺' },
+  { en: 'Tripoli & El Mina', ar: 'طرابلس والميناء', icon: '🏛️' },
+  { en: 'Chekka', ar: 'شكا', icon: '🌊' },
+  { en: 'Batroun', ar: 'البترون', icon: '⚓' },
+  { en: 'Anfeh & Qalamoun', ar: 'انفة والقلمون', icon: '🏖️' },
+  { en: 'Koura', ar: 'الكورة', icon: '🌿' },
+  { en: 'Zghorta & Ehden', ar: 'زغرتا وإهدن', icon: '🏔️' },
+  { en: 'Deir Ammar', ar: 'دير عمار', icon: '🕌' },
+  { en: 'Bcharre & surroundings', ar: 'بشري والمحيط', icon: '🌲' },
 ]
 
 export default function ServiceAreas() {
@@ -32,10 +32,10 @@ export default function ServiceAreas() {
             <span className={`inline-block px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 text-sm font-bold mb-4 ${isRTL ? 'font-arabic' : ''}`}>
               {t('areas.badge')}
             </span>
-            <h2 className={`text-4xl md:text-5xl font-extrabold text-slate-900 mb-5 ${isRTL ? 'font-arabic' : ''}`}>
+            <h2 className={`text-4xl md:text-5xl font-extrabold text-slate-900 mb-5 ${isRTL ? 'font-arabic text-right' : ''}`}>
               {t('areas.title')}
             </h2>
-            <p className={`text-lg text-slate-600 mb-8 leading-relaxed ${isRTL ? 'font-arabic' : ''}`}>
+            <p className={`text-lg text-slate-600 mb-8 leading-relaxed ${isRTL ? 'font-arabic text-right' : ''}`}>
               {t('areas.sub')}
             </p>
 
@@ -47,10 +47,10 @@ export default function ServiceAreas() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.4, delay: 0.1 + i * 0.06 }}
-                  className={`flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-100 shadow-sm hover:border-sky-200 hover:shadow-md transition-all ${isRTL ? 'flex-row-reverse' : ''}`}
+                  className="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-100 shadow-sm hover:border-sky-200 hover:shadow-md transition-all"
                 >
                   <span className="text-xl">{area.icon}</span>
-                  <div className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-emerald-500 flex-shrink-0" />
                     <span className={`text-sm font-semibold text-slate-700 ${isRTL ? 'font-arabic' : ''}`}>
                       {lang === 'ar' ? area.ar : area.en}
@@ -80,23 +80,23 @@ export default function ServiceAreas() {
               <div className="relative z-10">
                 <div className="text-6xl mb-4">🇱🇧</div>
                 <h3 className={`text-2xl font-extrabold mb-2 ${isRTL ? 'font-arabic' : ''}`}>
-                  {isRTL ? 'نغطي كل لبنان' : 'Full Lebanon Coverage'}
+                  {isRTL ? 'شمال لبنان — من شكا إلى دير عمار' : 'North Lebanon — Chekka to Deir Ammar'}
                 </h3>
                 <p className={`text-white/80 text-sm mb-6 ${isRTL ? 'font-arabic' : ''}`}>
-                  {isRTL ? 'من الشمال إلى الجنوب، ومن الساحل إلى البقاع' : 'North to South, Coast to Bekaa'}
+                  {isRTL ? 'مقرّنا طرابلس، نصل إليك في نفس اليوم' : 'Based in Tripoli, same-day service across the region'}
                 </p>
               </div>
 
               {/* City markers */}
               <div className="relative z-10 space-y-2">
                 {[
-                  { city: isRTL ? 'بيروت' : 'Beirut', time: isRTL ? 'خلال يوم' : 'Same day' },
-                  { city: isRTL ? 'طرابلس' : 'Tripoli', time: isRTL ? '24 ساعة' : '24 hours' },
-                  { city: isRTL ? 'صيدا' : 'Sidon', time: isRTL ? '24 ساعة' : '24 hours' },
-                  { city: isRTL ? 'زحلة' : 'Zahle', time: isRTL ? '48 ساعة' : '48 hours' },
+                  { city: isRTL ? 'طرابلس والميناء' : 'Tripoli & El Mina', time: isRTL ? 'خلال ساعات' : 'Within hours' },
+                  { city: isRTL ? 'شكا والبترون' : 'Chekka & Batroun', time: isRTL ? 'نفس اليوم' : 'Same day' },
+                  { city: isRTL ? 'الكورة وزغرتا' : 'Koura & Zghorta', time: isRTL ? 'نفس اليوم' : 'Same day' },
+                  { city: isRTL ? 'دير عمار وبشري' : 'Deir Ammar & Bcharre', time: isRTL ? 'نفس اليوم' : 'Same day' },
                 ].map((item, i) => (
-                  <div key={i} className={`flex items-center justify-between gap-3 bg-white/10 rounded-xl px-4 py-2.5 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                    <div className={`flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <div key={i} className="flex items-center justify-between gap-3 bg-white/10 rounded-xl px-4 py-2.5">
+                    <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-sky-300" />
                       <span className={`font-semibold text-sm ${isRTL ? 'font-arabic' : ''}`}>{item.city}</span>
                     </div>

@@ -129,8 +129,8 @@ const translations: Record<string, Record<string, string>> = {
   'faq.a5': { en: 'Pre and post-carbon filters should be replaced every 6-12 months. The RO membrane lasts 2-3 years with normal use. We provide reminders and offer competitive filter replacement prices with certified technicians.', ar: 'يجب استبدال الفلاتر الكربونية الأولية والنهائية كل 6-12 شهراً. يدوم غشاء RO 2-3 سنوات مع الاستخدام العادي. نوفر تذكيرات ونقدم أسعاراً تنافسية لتبديل الفلاتر مع فنيين معتمدين.' },
   'faq.q6': { en: 'Does RO remove beneficial minerals?', ar: 'هل يُزيل RO المعادن المفيدة؟' },
   'faq.a6': { en: 'Our 5-stage system includes a mineralization stage that adds back calcium, magnesium, and potassium at optimal levels. You get ultra-pure water with the right mineral balance for healthy drinking.', ar: 'يتضمن نظامنا المكوّن من 5 مراحل مرحلة تمعدن تُعيد الكالسيوم والمغنيسيوم والبوتاسيوم بمستويات مثالية. تحصل على مياه نقية جداً مع توازن معدني صحي مناسب للشرب.' },
-  'faq.q7': { en: 'Do you service all of Lebanon?', ar: 'هل تخدمون كل لبنان؟' },
-  'faq.a7': { en: 'Yes! We serve all Lebanese regions including Beirut, Tripoli, Sidon, Jounieh, Zahle, Batroun, and everywhere in between. Contact us to confirm availability in your area.', ar: 'نعم! نخدم جميع المناطق اللبنانية بما فيها بيروت وطرابلس وصيدا وجونية وزحلة والبترون وكل المناطق الأخرى. تواصل معنا للتأكد من التوفر في منطقتك.' },
+  'faq.q7': { en: 'What areas do you service?', ar: 'ما هي المناطق التي تخدمونها؟' },
+  'faq.a7': { en: 'We are based in Tripoli and serve all of North Lebanon — from Chekka and Batroun in the south to Deir Ammar in the north, including Tripoli, El Mina, Anfeh, Qalamoun, Koura, Zghorta, Ehden, and Bcharre. Contact us to confirm availability in your area.', ar: 'نحن مقيمون في طرابلس ونخدم كل شمال لبنان — من شكا والبترون جنوباً إلى دير عمار شمالاً، بما في ذلك طرابلس والميناء وانفة والقلمون والكورة وزغرتا وإهدن وبشري. تواصل معنا للتأكد من التوفر في منطقتك.' },
   'faq.q8': { en: 'What warranty do you offer?', ar: 'ما هو الضمان الذي تقدمونه؟' },
   'faq.a8': { en: 'We provide a 2-year comprehensive warranty on the system and all parts, plus a 30-day money-back guarantee. If you\'re not completely satisfied within 30 days, we\'ll refund your full payment.', ar: 'نقدم ضماناً شاملاً لمدة سنتين على النظام وجميع القطع، بالإضافة إلى ضمان استرداد الأموال خلال 30 يوماً. إذا لم تكن راضياً تماماً خلال 30 يوماً، سنُعيد إليك دفعتك كاملة.' },
   'faq.q9': { en: 'Can the system be connected to the refrigerator?', ar: 'هل يمكن توصيل النظام بالثلاجة؟' },
@@ -144,8 +144,8 @@ const translations: Record<string, Record<string, string>> = {
 
   // Service Areas
   'areas.badge': { en: 'Service Coverage', ar: 'نطاق الخدمة' },
-  'areas.title': { en: 'We Serve All of Lebanon', ar: 'نخدم كل لبنان' },
-  'areas.sub': { en: 'From Beirut to Tripoli, Sidon to Zahle — our certified technicians reach every corner of Lebanon.', ar: 'من بيروت إلى طرابلس، من صيدا إلى زحلة — يصل فنيونا المعتمدون إلى كل ركن في لبنان.' },
+  'areas.title': { en: 'We Serve North Lebanon', ar: 'نخدم شمال لبنان' },
+  'areas.sub': { en: 'Based in Tripoli, we cover the entire North Lebanon region — from Chekka in the south to Deir Ammar in the north.', ar: 'مقرّنا في طرابلس، نغطي منطقة شمال لبنان بأكملها — من شكا جنوباً إلى دير عمار شمالاً.' },
 
   // CTA
   'cta.title': { en: 'Ready for Pure, Safe Water?', ar: 'مستعد لمياه نقية وآمنة؟' },
@@ -196,7 +196,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang)
-    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr')
+    document.documentElement.setAttribute('dir', 'ltr')
     localStorage.setItem('naqaaro-lang', lang)
   }, [lang])
 

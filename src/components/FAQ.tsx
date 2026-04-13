@@ -23,7 +23,7 @@ export default function FAQ() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="faq" dir={isRTL ? 'rtl' : 'ltr'} className="py-20 md:py-28 bg-white">
+    <section id="faq" className="py-20 md:py-28 bg-white">
       <div ref={ref} className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -59,7 +59,7 @@ export default function FAQ() {
                   <span className={`flex-shrink-0 w-7 h-7 rounded-lg ${openIdx === i ? 'bg-sky-500' : 'bg-slate-100'} flex items-center justify-center text-xs font-bold ${openIdx === i ? 'text-white' : 'text-slate-500'} transition-colors`}>
                     {i + 1}
                   </span>
-                  <span className={`font-bold text-slate-800 text-sm md:text-base ${isRTL ? 'font-arabic' : ''}`}>
+                  <span dir={isRTL ? 'rtl' : undefined} className={`font-bold text-slate-800 text-sm md:text-base ${isRTL ? 'font-arabic text-right' : ''}`}>
                     {t(item.q)}
                   </span>
                 </div>
@@ -77,8 +77,8 @@ export default function FAQ() {
                     transition={{ duration: 0.3, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
-                    <div className={`px-5 md:px-6 pb-5 md:pb-6 ${isRTL ? 'pr-16 text-right' : 'pl-16'}`}>
-                      <p className={`text-slate-600 leading-relaxed text-sm md:text-base ${isRTL ? 'font-arabic' : ''}`}>
+                    <div className={`px-5 md:px-6 pb-5 md:pb-6 ${isRTL ? 'pl-5 pr-16 text-right' : 'pl-16'}`}>
+                      <p dir={isRTL ? 'rtl' : undefined} className={`text-slate-600 leading-relaxed text-sm md:text-base ${isRTL ? 'font-arabic text-right' : ''}`}>
                         {t(item.a)}
                       </p>
                     </div>

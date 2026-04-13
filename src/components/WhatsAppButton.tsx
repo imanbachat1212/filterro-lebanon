@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { MessageCircle, X } from 'lucide-react'
 import { useLang } from '../contexts/LanguageContext'
 
-const WA_LINK = "https://wa.me/96103589196?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D9%81%D9%84%D8%A7%D8%AA%D8%B1%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20RO%20%2F%20Hi%2C%20I%20want%20to%20learn%20more%20about%20RO%20water%20filters"
+const WA_LINK = "https://wa.me/96103589196?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D9%81%D9%84%D8%A7%D8%AA%D8%B1%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20RO"
 
 export default function WhatsAppButton() {
   const { t, isRTL } = useLang()

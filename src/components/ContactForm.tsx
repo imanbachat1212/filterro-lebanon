@@ -4,7 +4,7 @@ import { MessageCircle, Phone, User, MapPin, Clock, Send } from 'lucide-react'
 import { useLang } from '../contexts/LanguageContext'
 
 const WA_BASE = "https://wa.me/96103589196?text="
-const WA_DIRECT = `${WA_BASE}%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D9%81%D9%84%D8%A7%D8%AA%D8%B1%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20RO%20%2F%20Hi%2C%20I%20want%20to%20learn%20more%20about%20RO%20water%20filters`
+const WA_DIRECT = `${WA_BASE}%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D9%81%D9%84%D8%A7%D8%AA%D8%B1%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20RO`
 
 export default function ContactForm() {
   const { t, isRTL } = useLang()
@@ -25,7 +25,7 @@ export default function ContactForm() {
     e.preventDefault()
     const errs = validate()
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
-    const msg = `مرحباً، أنا ${form.name} من ${form.area}. رقمي ${form.phone}. أريد حجز فحص مياه مجاني. الوقت المفضل: ${form.time || 'متى يناسبكم'}. / Hi, I'm ${form.name} from ${form.area}. My number is ${form.phone}. I'd like to book a free water test. Preferred time: ${form.time || 'anytime'}.`
+    const msg = `مرحباً، أنا ${form.name} من ${form.area}. رقمي ${form.phone}. أريد حجز فحص مياه مجاني. الوقت المفضل: ${form.time || 'متى يناسبكم'}.`
     window.open(`${WA_BASE}${encodeURIComponent(msg)}`, '_blank')
   }
 
@@ -37,7 +37,7 @@ export default function ContactForm() {
   ]
 
   return (
-    <section id="contact" dir={isRTL ? 'rtl' : 'ltr'} className="py-20 md:py-28 bg-gradient-to-br from-sky-600 to-sky-800 relative overflow-hidden">
+    <section id="contact" className="py-20 md:py-28 bg-gradient-to-br from-sky-600 to-sky-800 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-500/20" />
@@ -129,9 +129,9 @@ export default function ContactForm() {
                 {/* Contact info */}
                 <div className="space-y-3 mt-4">
                   {[
-                    { icon: Phone, text: '+961 03 589 196', sub: isRTL ? 'سطح بشعت' : 'Sateh Bachat' },
+                    { icon: Phone, text: '+961 03 589 196', sub: isRTL ? 'ساطع باشات، طرابلس' : 'Sahet Basha, Tripoli' },
                     { icon: Clock, text: isRTL ? 'الاثنين - السبت' : 'Mon - Sat', sub: isRTL ? '8ص - 7م' : '8AM - 7PM' },
-                    { icon: MapPin, text: isRTL ? 'كل لبنان' : 'All Lebanon', sub: isRTL ? 'نصل إليك' : 'We come to you' },
+                    { icon: MapPin, text: isRTL ? 'شمال لبنان' : 'North Lebanon', sub: isRTL ? 'نصل إليك' : 'We come to you' },
                   ].map((item, i) => {
                     const Icon = item.icon
                     return (

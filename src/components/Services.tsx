@@ -54,7 +54,7 @@ export default function Services() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="services" dir={isRTL ? 'rtl' : 'ltr'} className="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white">
+    <section id="services" className="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white">
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -88,15 +88,17 @@ export default function Services() {
 
                 <div className="p-7">
                   {/* Icon */}
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform`}>
-                    <Icon className="w-7 h-7 text-white" />
+                  <div className={`flex mb-5 ${isRTL ? 'justify-end' : 'justify-start'}`}>
+                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
+                      <Icon className="w-7 h-7 text-white" />
+                    </div>
                   </div>
 
                   {/* Title & description */}
-                  <h3 className={`text-xl font-extrabold text-slate-900 mb-3 ${isRTL ? 'font-arabic' : ''}`}>
+                  <h3 className={`text-xl font-extrabold text-slate-900 mb-3 ${isRTL ? 'font-arabic text-right' : ''}`}>
                     {t(service.titleKey)}
                   </h3>
-                  <p className={`text-slate-600 text-sm leading-relaxed mb-5 ${isRTL ? 'font-arabic' : ''}`}>
+                  <p className={`text-slate-600 text-sm leading-relaxed mb-5 ${isRTL ? 'font-arabic text-right' : ''}`}>
                     {t(service.descKey)}
                   </p>
 

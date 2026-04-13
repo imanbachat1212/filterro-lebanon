@@ -36,7 +36,7 @@ export default function Navbar() {
               <Droplets className="w-5 h-5 text-white" />
             </div>
             <span className={`font-bold text-xl text-slate-800 ${isRTL ? 'font-arabic' : ''}`}>
-              {'نقاء RO'}
+              {isRTL ? 'نقاء RO' : 'Naqaa RO'}
             </span>
           </a>
 
