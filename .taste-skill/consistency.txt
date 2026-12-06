@@ -1,0 +1,509 @@
+consistency  /Users/admin/filterro-lebanon/dist/index.html
+
+1440x900  9 screens  14 FAIL  9 WARN
+  FAIL text-only       section#faq  "أسئلة عن فلاتر RO"
+       the closing section is only text: no picture, icon, mock or effect in it  [1440-11-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL heading-scale   div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(1) > h3  "كيف يعمل فلتر RO؟"
+       h3 headings in 2 sizes, 13px ("ساعات العمل") to 20px (x1.54)  [1440-08-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL stagger         section#faq > div.wrap > div.grid.grid--top > div.faq.span-6  "كيف يعمل فلتر RO؟ يمرّ الماء بخمس مراحل:"
+       6 rows start at 6 different left offsets (+0, +4, +98, +136, +105, +91px)  [1440-12-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL photo-upscale   div.wrap > div.hero-text.grid > div.hero__media.span-6 > img.frame__img  "img: كوب يمتلئ بالماء من حنفية الفلتر فو"
+       photo-f186069142-960.jpg: 720x480 shown at 628x716, blown up 1.49x  [1440-01-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img  "img: مباني طرابلس من الأعلى باتجاه البحر"
+       photo-f92870257-960.jpg: 720x405 shown at 628x708, blown up 1.75x  [1440-09-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL phone-number    div.grid > div.span-2.footer__col:nth-of-type(4) > ul > li:nth-of-type(1)  "+961 3 589 196"
+       a phone number in international format: "+961 3 589 196"; a visitor can dial it and reach a stranger (and 6 more like it: header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary, div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--primary, footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary, ...)  [1440-13-phone-number.jpg]
+       fix: drop the number and its tel: link (a "Request a call" form may stand in), unless the brief gives the number
+  WARN nav             div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link  "الخدمات"
+       the nav is lopsided: its last item ends 12px inside the content's edge (1360px), while its first starts on the other edge  [1440-02-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN scroll-linked   section#promise > div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(17)  "واتساب"
+       its colour changes with the scroll and changes back when the scroll goes back (colour), with 1 part inside it, eased after the scroll stops; 6 more parts of this section change with the scroll too (span.mo-w:nth-of-type(18), span.mo-w:nth-of-type(19), span.mo-w:nth-of-type(20), span.mo-w:nth-of-type(21), ...) (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [1440-06-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#promise > div.wrap > p.mo-wh__text  "نقاء الماء، نقاء الحياة. نفحص مياه بيتك "
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-07-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN copy-headline   h1#hero-h  "فلاتر مياه RO للبيوت في شمال لبنان"
+       the h1 has 1 word (2 to 8 read at a glance)  [1440-03-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN off-grid        h2#faq-h  "أسئلة عن فلاتر RO"
+       the section's heading starts at 1029px, 949px off the page margin (80px), and no other section starts there  [1440-10-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       uneven space at the edge of a band: 64px outside its edge, 110px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-05-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN skip-link       header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1)  "انتقل إلى المحتوى"
+       the first Tab stop is "انتقل إلى المحتوى", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2)  "راسلنا على واتساب"
+       "راسلنا على واتساب" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-14-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+  FAIL container-edges div.wrap > div.hero-text.grid > div.hero__text.span-5 > p.hero__kicker  "نعمل من الاثنين إلى السبت، 8 صباحاً حتى "
+       1 text block starts on a left line at x 1352, 1272px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)  [1440-rhythm-01-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.grid.grid--top > div.span-5.stack-6 > div.area-hours > h3.t-label  "ساعات العمل"
+       2 text blocks start on a left line at x 1295, 1215px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "نقاء الماء، نقاء الحياة. نفحص مي") (SR-6)  [1440-rhythm-02-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.wrap > div.closing__links > div.footer__legal > span  "© 2026 نقاء RO"
+       1 text block starts on a left line at x 1275, 1195px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (and 26 more like it: x 1241, x 1143, x 1134) (SR-6)  [1440-rhythm-03-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.wrap > div.closing__links > div.footer__legal > a.credits  "الصور من ويكيميديا كومنز"
+       "الصور من ويكيميديا كومنز" is set to the right across 1280px, over half the 1280px container: text that wide is set left (SR-6)  [1440-rhythm-04-container-edges.jpg]
+       fix: set the text left (text-align: start)
+  FAIL row-lines       footer#contact > div.wrap > div.closing__links > div.grid  "نقاء ROتركيب وصيانة فلاتر مياه RO للبيوت"
+       a row of 4 items: its first item starts at 297px, the container's left line at 80px (2px either way) (SR-7)  [1440-rhythm-05-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL split-pair      main#top > section.hero.hero--split > div.wrap > div.hero-text.grid  "نعمل من الاثنين إلى السبت، 8 صباحاً حتى "
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [1440-rhythm-06-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#services > div.wrap > div.grid.grid--top  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [1440-rhythm-07-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL split-pair      section#area > div.wrap > div.grid.grid--top  "نخدم شمال لبنان من طرابلس.من شكا والبترو"
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [1440-rhythm-08-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+
+1024x768  10 screens  10 FAIL  9 WARN
+  FAIL flush           div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img  "img: نظام تنقية مياه مركّب في الخزانة تح"
+       its last line sits -69px above the lower edge of section#services, where the ground changes to section#promise  [1024-07-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL spill           section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo
+       runs 69px past the bottom edge of the panel it sits on (section#services)  [1024-03-spill.jpg]
+       fix: keep the box inside the panel it starts on: shrink it, or grow the panel to hold it
+  FAIL row-gap         section#steps > div.wrap > div.grid > article.card.card--row:nth-of-type(3)  "3 نذكّرك بموعد الفلاتر رسالة على واتساب "
+       stretched alone across the last row (864px) while the 2 like it above are 420px  [1024-11-row-gap.jpg]
+       fix: fill the row at this width: span the columns, or stack the split
+  FAIL text-only       section#faq  "أسئلة عن فلاتر RO"
+       the closing section is only text: no picture, icon, mock or effect in it  [1024-17-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL heading-scale   div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(1) > h3  "كيف يعمل فلتر RO؟"
+       h3 headings in 3 sizes, 13px ("ساعات العمل") to 20px (x1.54)  [1024-14-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL stagger         section#faq > div.wrap > div.grid.grid--top > div.faq.span-6  "كيف يعمل فلتر RO؟ يمرّ الماء بخمس مراحل:"
+       6 rows start at 4 different left offsets (+10, +31, +30, +24, +0, +1px)  [1024-18-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL off-grid        div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(1) > p  "يمرّ الماء بخمس مراحل: فلتر للرواسب، ثم "
+       left edge at 96.5px, 16.5px off the page margin at 80px (4 elements, like div.frame.frame--photo); 2 more in this section off the grid too (p at 87px, p at 88px)  [1024-15-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL photo-upscale   div.wrap > div.hero-text.grid > div.hero__media.span-6 > img.frame__img  "img: كوب يمتلئ بالماء من حنفية الفلتر فو"
+       photo-f186069142-960.jpg: 512x341 shown at 420x584, blown up 1.71x  [1024-01-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img  "img: نظام تنقية مياه مركّب في الخزانة تح"
+       photo-f134525781-960.jpg: 512x384 shown at 420x717, blown up 1.87x  [1024-04-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.grid > article.card.card--row:nth-of-type(3) > div.panel > img.frame__img  "img: ماء صافٍ ينزل من حنفية مطبخ"
+       photo-f196043605-500.jpg: 410x614 shown at 798x300, blown up 1.95x  [1024-13-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  WARN nav             div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link  "الخدمات"
+       the nav is lopsided: its last item ends 8px inside the content's edge (944px), while its first starts on the other edge  [1024-02-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN scroll-linked   section#promise > div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(16)  "على"
+       its colour changes with the scroll and changes back when the scroll goes back (colour), with 1 part inside it, eased after the scroll stops; 7 more parts of this section change with the scroll too (span.mo-w:nth-of-type(17), span.mo-w:nth-of-type(18), span.mo-w:nth-of-type(19), span.mo-w:nth-of-type(20), ...) (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [1024-08-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#promise > div.wrap > p.mo-wh__text  "نقاء الماء، نقاء الحياة. نفحص مياه بيتك "
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1024-09-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN cta             section#steps  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       a section over 1.5 screens long with no link or button in it  [1024-12-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN off-grid        h2#steps-h  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the section's heading starts at 420px, 340px off the page margin (80px), and no other section starts there  [1024-10-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#faq-h  "أسئلة عن فلاتر RO"
+       the section's heading starts at 662px, 582px off the page margin (80px), and no other section starts there  [1024-16-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       uneven space at the edge of a band: 64px outside its edge, 112px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1024-05-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1024-06-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2)  "راسلنا على واتساب"
+       "راسلنا على واتساب" shows 2 times on the first screen at 1024px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1024-19-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+820x1180  9 screens  18 FAIL  10 WARN
+  FAIL text-only       section#faq  "أسئلة عن فلاتر RO"
+       the closing section is only text: no picture, icon, mock or effect in it  [820-10-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL heading-scale   div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3  "نفحص مياه الحنفية"
+       h3 headings in 2 sizes, 13px ("ساعات العمل") to 18px (x1.38)  [820-06-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL stagger         section#steps > div.wrap > div.grid  "1 نفحص مياه الحنفية نقرأ نسبة الأملاح ال"
+       3 rows start at 3 different left offsets (+0, +42, +75px)  [820-08-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL stagger         section#faq > div.wrap > div.grid.grid--top > div.faq.span-6  "كيف يعمل فلتر RO؟ يمرّ الماء بخمس مراحل:"
+       6 rows start at 6 different left offsets (+0, +4, +98, +136, +105, +91px)  [820-11-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL section-gaps    section#faq / footer#contact
+       439px between these sections, +139% against the median 184px of gaps at a change of ground  [820-13-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN nav             header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle
+       the nav is lopsided: its first item starts 13px inside the content's edge (48px), while its last ends on the other edge  [820-01-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN scroll-linked   section#promise > div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(20)  "بعد"
+       its colour changes with the scroll and changes back when the scroll goes back (colour), with 1 part inside it, eased after the scroll stops; 2 more parts of this section change with the scroll too (span.mo-w:nth-of-type(21), span.mo-w:nth-of-type(2)) (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [820-04-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#promise > div.wrap > p.mo-wh__text  "نقاء الماء، نقاء الحياة. نفحص مياه بيتك "
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [820-05-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN off-grid        h2#services-h  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       the section's heading starts at 336px, 288px off the page margin (48px), and no other section starts there  [820-02-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#steps-h  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the section's heading starts at 293px, 245px off the page margin (48px), and no other section starts there  [820-07-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#area-h  "نخدم شمال لبنان من طرابلس."
+       the section's heading starts at 344px, 296px off the page margin (48px), and no other section starts there  [820-09-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#faq-h  "أسئلة عن فلاتر RO"
+       the section's heading starts at 514px, 466px off the page margin (48px), and no other section starts there  [820-12-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       uneven space at the edge of a band: 64px outside its edge, 112px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#faq / footer#contact
+       uneven space at the edge of a band: 327px outside its edge, 112px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-14-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN empty-area      footer#contact  "اسألنا عن فلتر لبيتك"
+       49% of the section is empty: 384px of empty rows between its content, 10% beside content that covers under half the container, in its 988px of rows (WARN over 35%, FAIL over 50%)  [820-15-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL section-height  section#steps  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the section is 1467px tall (1.2 screens), 287px over one screen (1180px): every section after the hero is one screen or two, 2px either way (SR-2)  [820-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#area  "نخدم شمال لبنان من طرابلس.من شكا والبترو"
+       the section starts at 5007px, 287px below the screen grid (4 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-02-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#faq  "أسئلة عن فلاتر ROسؤالك ليس هنا؟ اكتبه لن"
+       the section starts at 6187px, 287px below the screen grid (5 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-03-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  footer#contact  "اسألنا عن فلتر لبيتكنعمل من الاثنين إلى "
+       the section starts at 7367px, 287px below the screen grid (6 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section     section#steps  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the screen at scroll 4720px (stride 4) shows 215px of section 4 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [820-rhythm-05-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#area  "نخدم شمال لبنان من طرابلس.من شكا والبترو"
+       the screen at scroll 5900px (stride 5) shows 215px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [820-rhythm-06-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#faq  "أسئلة عن فلاتر ROسؤالك ليس هنا؟ اكتبه لن"
+       the screen at scroll 7080px (stride 6) shows 215px of section 6 beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [820-rhythm-07-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL container-edges div.wrap > div.grid.grid--top > div.span-5.stack-4 > p.muted  "سؤالك ليس هنا؟ اكتبه لنا على واتساب."
+       1 text block starts on a left line at x 537, 489px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (SR-6)  [820-rhythm-08-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.span-5.stack-6 > ul.rows > li:nth-of-type(4) > p  "فلاتر أصلية فقط، يبدّلها فنّي يعرف نظامك"
+       1 text block starts on a left line at x 525, 477px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (SR-6)  [820-rhythm-09-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges h2#services-h  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       2 text blocks start on a left line at x 514, 466px from the container's left: text starts on the container's left, or on one split line (x 360, 422, 484) (also "أسئلة عن فلاتر RO") (and 40 more like it: x 493, x 480, x 461) (SR-6)  [820-rhythm-10-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.wrap > div.closing__links > div.footer__legal > a.credits  "الصور من ويكيميديا كومنز"
+       "الصور من ويكيميديا كومنز" is set to the right across 724px, over half the 724px container: text that wide is set left (SR-6)  [820-rhythm-11-container-edges.jpg]
+       fix: set the text left (text-align: start)
+  FAIL row-lines       div.wrap > div.grid.grid--top > div.span-5.stack-6 > ul.towns  "طرابلسالميناءالقلمونأنفهشكاالبترونالكورة"
+       a row of 2 items: its first item starts at 297px, the container's left line at 48px (2px either way) (SR-7)  [820-rhythm-12-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL row-lines       footer#contact > div.wrap > div.closing__links > div.grid  "نقاء ROتركيب وصيانة فلاتر مياه RO للبيوت"
+       a row of 3 items: its first item starts at 235px, the container's left line at 48px (2px either way) (SR-7)  [820-rhythm-13-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+
+768x1024  9 screens  18 FAIL  10 WARN
+  FAIL text-only       section#faq  "أسئلة عن فلاتر RO"
+       the closing section is only text: no picture, icon, mock or effect in it  [768-11-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL heading-scale   div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3  "نفحص مياه الحنفية"
+       h3 headings in 2 sizes, 13px ("ساعات العمل") to 18px (x1.38)  [768-07-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL stagger         section#steps > div.wrap > div.grid  "1 نفحص مياه الحنفية نقرأ نسبة الأملاح ال"
+       3 rows start at 3 different left offsets (+0, +42, +75px)  [768-09-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL stagger         section#faq > div.wrap > div.grid.grid--top > div.faq.span-6  "كيف يعمل فلتر RO؟ يمرّ الماء بخمس مراحل:"
+       6 rows start at 6 different left offsets (+0, +4, +98, +136, +105, +91px)  [768-13-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL off-grid        h1#hero-h  "فلاتر مياه RO للبيوت في شمال لبنان"
+       left edge at 59.5px, 11.5px off the page margin at 48px (11 elements, like div.hero__media.span-6)  [768-01-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN nav             header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle
+       the nav is lopsided: its first item starts 13px inside the content's edge (48px), while its last ends on the other edge  [768-02-nav.jpg]
+       fix: start the nav's first item and end its last on the content's two edges
+  WARN scroll-linked   section#promise > div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(19)  "كل"
+       its colour changes with the scroll and changes back when the scroll goes back (colour), with 1 part inside it, eased after the scroll stops; 4 more parts of this section change with the scroll too (span.mo-w:nth-of-type(20), span.mo-w:nth-of-type(21), span.mo-w:nth-of-type(1), span.mo-w:nth-of-type(2)) (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [768-05-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#promise > div.wrap > p.mo-wh__text  "نقاء الماء، نقاء الحياة. نفحص مياه بيتك "
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [768-06-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN off-grid        h2#services-h  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       the section's heading starts at 295px, 247px off the page margin (48px), and no other section starts there  [768-03-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#steps-h  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the section's heading starts at 253px, 205px off the page margin (48px), and no other section starts there  [768-08-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#area-h  "نخدم شمال لبنان من طرابلس."
+       the section's heading starts at 303px, 255px off the page margin (48px), and no other section starts there  [768-10-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#faq-h  "أسئلة عن فلاتر RO"
+       the section's heading starts at 468px, 420px off the page margin (48px), and no other section starts there  [768-12-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN section-gaps    section#faq / footer#contact
+       284px between these sections, +54% against the median 184px of gaps at a change of ground  [768-14-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       uneven space at the edge of a band: 64px outside its edge, 112px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [768-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN empty-area      footer#contact  "اسألنا عن فلتر لبيتك"
+       39% of the section is empty: 224px of empty rows between its content, 12% beside content that covers under half the container, in its 832px of rows (WARN over 35%, FAIL over 50%)  [768-15-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL section-height  section#steps  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the section is 1465px tall (1.4 screens), 441px over one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)  [768-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#area  "نخدم شمال لبنان من طرابلس.من شكا والبترو"
+       the section starts at 4537px, 441px below the screen grid (4 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-02-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#faq  "أسئلة عن فلاتر ROسؤالك ليس هنا؟ اكتبه لن"
+       the section starts at 5561px, 441px below the screen grid (5 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-03-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  footer#contact  "اسألنا عن فلتر لبيتكنعمل من الاثنين إلى "
+       the section starts at 6585px, 441px below the screen grid (6 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section     section#steps  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the screen at scroll 4096px (stride 4) shows 369px of section 4 and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-05-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#area  "نخدم شمال لبنان من طرابلس.من شكا والبترو"
+       the screen at scroll 5120px (stride 5) shows 369px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-06-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#faq  "أسئلة عن فلاتر ROسؤالك ليس هنا؟ اكتبه لن"
+       the screen at scroll 6144px (stride 6) shows 369px of section 6 and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-07-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL container-edges div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(1) > h3  "كيف يعمل فلتر RO؟"
+       1 text block starts on a left line at x 583, 535px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (SR-6)  [768-rhythm-08-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(4) > h3  "كم يهدر النظام من الماء؟"
+       1 text block starts on a left line at x 550, 502px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (SR-6)  [768-rhythm-09-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.span-5.stack-6 > div.area-hours > dl.hours > dd  "8:00 – 19:00"
+       1 text block starts on a left line at x 503, 455px from the container's left: text starts on the container's left, or on one split line (x 338, 396, 454) (and 36 more like it: x 491, x 485, x 473) (SR-6)  [768-rhythm-10-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.wrap > div.closing__links > div.footer__legal > a.credits  "الصور من ويكيميديا كومنز"
+       "الصور من ويكيميديا كومنز" is set to the right across 672px, over half the 672px container: text that wide is set left (SR-6)  [768-rhythm-11-container-edges.jpg]
+       fix: set the text left (text-align: start)
+  FAIL row-lines       div.wrap > div.grid.grid--top > div.span-5.stack-6 > ul.towns  "طرابلسالميناءالقلمونأنفهشكاالبترونالكورة"
+       a row of 2 items: its first item starts at 280px, the container's left line at 48px (2px either way) (SR-7)  [768-rhythm-12-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL row-lines       footer#contact > div.wrap > div.closing__links > div.grid  "نقاء ROتركيب وصيانة فلاتر مياه RO للبيوت"
+       a row of 3 items: its first item starts at 222px, the container's left line at 48px (2px either way) (SR-7)  [768-rhythm-13-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+
+390x844  10 screens  29 FAIL  18 WARN
+  FAIL flush           div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img  "img: نظام تنقية مياه مركّب في الخزانة تح"
+       section#services and section#promise run together: -70px between their content, on one ground  [390-05-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL spill           section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo
+       runs 165px past the bottom edge of the panel it sits on (section#services)  [390-06-spill.jpg]
+       fix: keep the box inside the panel it starts on: shrink it, or grow the panel to hold it
+  FAIL collide         section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo
+       the words "منذ 2018 في شمال لبنان" and the card div.grid.grid--top > div.frame.frame--photo of another section lie in one place: the card runs out of its section, which is shorter than what it holds  [390-07-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  FAIL no-visual       section#services  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       pictures, effects and mocks cover 6% of this section; a feature section needs a visual (about 25% or more)  [390-01-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       section#faq  "أسئلة عن فلاتر RO"
+       the closing section is only text: no picture, icon, mock or effect in it  [390-26-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL heading-scale   div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3  "نفحص مياه الحنفية"
+       h3 headings in 2 sizes, 13px ("ساعات العمل") to 18px (x1.38)  [390-15-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL stagger         section#steps > div.wrap > div.grid  "1 نفحص مياه الحنفية نقرأ نسبة الأملاح ال"
+       3 rows start at 3 different left offsets (+0, +8, +25px)  [390-17-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL stagger         section#faq > div.wrap > div.grid.grid--top > div.faq.span-6  "كيف يعمل فلتر RO؟ يمرّ الماء بخمس مراحل:"
+       6 rows start at 5 different left offsets (+17, +21, +10, +0, +7, +30px)  [390-27-stagger.jpg]
+       fix: start every row of the list on one left edge
+  FAIL off-grid        section#promise > div.wrap > p.mo-wh__text  "نقاء الماء، نقاء الحياة. نفحص مياه بيتك "
+       left edge at 28px, 4px off the page margin at 24px (14 elements, like div.frame.frame--photo)  [390-08-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL off-grid        div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(1) > p  "يمرّ الماء بخمس مراحل: فلتر للرواسب، ثم "
+       left edge at 42px, 18px off the page margin at 24px (14 elements, like div.frame.frame--photo); 3 more in this section off the grid too (p at 45.5px, p at 34px, p at 31.5px)  [390-21-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL off-grid        div.wrap > div.closing__cta.close--type > div.section-head > p.t-small.muted  "نعمل من الاثنين إلى السبت، 8 صباحاً حتى "
+       left edge at 35.5px, 11.5px off the page margin at 24px (14 elements, like a.btn.btn--primary)  [390-28-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL contrast        section#promise > div.wrap > p.t-label  "منذ 2018 في شمال لبنان"
+       body text over a picture reads at 1.7:1 at its worst tenth (needs 4.5:1), on a busy ground  [390-09-contrast.jpg]
+       fix: put the text on a calm part of the picture, or on a solid panel
+  FAIL section-gaps    section#area / section#faq
+       19px between these sections, -88% against the median 158px  [390-22-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN flush           div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img  "img: مباني طرابلس من الأعلى باتجاه البحر"
+       section#area and section#faq run together: 19px between their content, on one ground  [390-23-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  WARN cut-text        div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(6) > span.mo-i  "مياه"
+       sits across the edge of a panel behind it (and 4 more like it: "بيتك", "مجاناً،", "ونركّب", "النظام")  [390-10-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN scroll-linked   section#promise > div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(17)  "واتساب"
+       its colour changes with the scroll and changes back when the scroll goes back (colour), with 1 part inside it, eased after the scroll stops; 5 more parts of this section change with the scroll too (span.mo-w:nth-of-type(18), span.mo-w:nth-of-type(20), span.mo-w:nth-of-type(21), span.mo-w:nth-of-type(1), ...) (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [390-11-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#promise > div.wrap > p.mo-wh__text  "نقاء الماء، نقاء الحياة. نفحص مياه بيتك "
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [390-12-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN no-visual       section#area  "نخدم شمال لبنان من طرابلس."
+       pictures, effects and mocks cover 16% of this section; a feature section needs a visual (about 25% or more)  [390-24-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN cta             section#steps  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       a section over 1.5 screens long with no link or button in it  [390-18-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN off-grid        h2#services-h  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       the section's heading starts at 143px, 119px off the page margin (24px), and no other section starts there  [390-02-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#steps-h  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the section's heading starts at 104px, 80px off the page margin (24px), and no other section starts there  [390-16-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#area-h  "نخدم شمال لبنان من طرابلس."
+       the section's heading starts at 171px, 147px off the page margin (24px), and no other section starts there  [390-19-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN off-grid        h2#faq-h  "أسئلة عن فلاتر RO"
+       the section's heading starts at 159px, 135px off the page margin (24px), and no other section starts there  [390-25-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  WARN contrast        div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(1) > span.mo-i  "نقاء"
+       large text over a picture reads at 1.0:1 at its worst tenth (needs 3:1), on a busy ground (and 3 more like it: "الماء،", "نقاء", "نفحص")  [390-13-contrast.jpg]
+       fix: put the text on a calm part of the picture, or on a solid panel
+  WARN contrast        div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(4) > span.mo-i  "الحياة."
+       large text over a picture reads at 1.0:1 at its worst tenth (needs 3:1)  [390-14-contrast.jpg]
+       fix: put the text on a calm part of the picture, or on a solid panel
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       114px between these sections, -28% against the median 158px of gaps at a change of ground  [390-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#steps / section#area
+       202px between these sections, +28% against the median 158px  [390-20-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#faq / footer#contact
+       221px between these sections, +40% against the median 158px of gaps at a change of ground  [390-29-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       uneven space at the edge of a band: 24px outside its edge, 90px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL section-height  section#steps  "من الرسالة إلى الكوب في 3 خطوات. زيارة ل"
+       the section is 1404px tall (1.7 screens), 284px short of two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#faq  "أسئلة عن فلاتر ROسؤالك ليس هنا؟ اكتبه لن"
+       the section is 1031px tall (1.2 screens), 187px over one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-02-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  footer#contact  "اسألنا عن فلتر لبيتكنعمل من الاثنين إلى "
+       the section is 943px tall (1.1 screens), 99px over one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-03-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#area  "نخدم شمال لبنان من طرابلس.من شكا والبترو"
+       the section starts at 3936px, 284px above the screen grid (5 x 844px): sections start on whole screens (SR-2)  [390-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#faq  "أسئلة عن فلاتر ROسؤالك ليس هنا؟ اكتبه لن"
+       the section starts at 4780px, 284px above the screen grid (6 x 844px): sections start on whole screens (SR-2)  [390-rhythm-05-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  footer#contact  "اسألنا عن فلتر لبيتكنعمل من الاثنين إلى "
+       the section starts at 5811px, 97px above the screen grid (7 x 844px): sections start on whole screens (SR-2)  [390-rhythm-06-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#services  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       the section's content does not fit it: its content is 165px taller than the section (scrollHeight 1009, clientHeight 844); its lowest content ends 1009px below its top, past 796px (the section less 48px of bottom padding); 2 parts lie outside the section's box (SR-2)  [390-rhythm-07-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-height  section#area  "نخدم شمال لبنان من طرابلس.من شكا والبترو"
+       the section's content does not fit it: its content is 71px taller than the section (scrollHeight 915, clientHeight 844); its lowest content ends 915px below its top, past 796px (the section less 48px of bottom padding); 2 parts lie outside the section's box (and 4 more like it: section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo, "نظام تنقية مياه مركّب في", section#area > div.wrap > div.grid.grid--top > div.frame.frame--photo) (SR-2)  [390-rhythm-08-section-height.jpg]
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL section-air     section#area / section#faq
+       19px of air between the content of these two sections: 112-420px (56-560px WARN) (SR-3)  [390-rhythm-09-section-air.jpg]
+       fix: keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)
+  FAIL one-section     h2#area-h  "نخدم شمال لبنان من طرابلس."
+       the screen at scroll 3376px (stride 4) shows 284px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [390-rhythm-10-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     h2#faq-h  "أسئلة عن فلاتر RO"
+       the screen at scroll 4220px (stride 5) shows 284px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [390-rhythm-11-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#services  "خدماتنا لفلاتر RO. السعر حسب البيت، ونرس"
+       the screen at scroll 1688px (stride 2) shows 109px of section 2 and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (and 2 more like it: scroll 5064px, scroll 4780px) (SR-4)  [390-rhythm-12-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL container-edges header.nav.nav--split  "انتقل إلى المحتوىنقاء ROالخدماتالخطواتال"
+       the nav's first box starts at 259px and its last ends at 366px, not on its .wrap at 24-366px (SR-6)  [390-rhythm-13-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges div.wrap > div.hero-text.grid > div.hero__text.span-5 > p.hero__kicker  "نعمل من الاثنين إلى السبت، 8 صباحاً حتى "
+       1 text block starts on a left line at x 358, 334px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (SR-6)  [390-rhythm-14-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.grid.grid--top > div.span-5.stack-6 > ul.towns > li:nth-of-type(11)  "دير عمار"
+       1 text block starts on a left line at x 321, 297px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (SR-6)  [390-rhythm-15-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(6) > h3  "كم السعر؟"
+       2 text blocks start on a left line at x 299, 275px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also "ساعات العمل") (and 25 more like it: x 287, x 281, x 233) (SR-6)  [390-rhythm-16-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  WARN empty-visual    img (photo-f92870257-500.jpg)  "photo-f92870257-500.jpg"
+       on a phone over a slow mobile line (1.6 Mbit/s) the frame of photo-f92870257-500.jpg is still empty 1 s after a tap on "المناطق" in the menu brings it on screen: the file is 58 KB, 390px wide for a 342px frame  [390-slow-01-empty-visual.jpg]
+       fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  WARN empty-visual    img (photo-f43332401-500.jpg)  "photo-f43332401-500.jpg"
+       on a phone over a slow mobile line (1.6 Mbit/s) the frame of photo-f43332401-500.jpg is still empty 1 s after a tap on "الخطوات" in the menu brings it on screen: the file is 90 KB, 390px wide for a 300px frame  [390-slow-02-empty-visual.jpg]
+       fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  2 FAIL
+  FAIL collide         [320] div.span-5.stack-6 > ul.rows > li:nth-of-type(5) > span.rows__name  "وصلة البرّاد"
+       the words "وصلة البرّاد" lie over "منذ 2018 في شمال لبنان" of another section: two lines in one place (they run out of their own section, which is shorter than what it holds)  [narrow-320-01-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+  FAIL collide         [320] section#area > div.wrap > div.grid.grid--top > div.frame.frame--photo
+       the words "أسئلة عن فلاتر RO" and the card div.grid.grid--top > div.frame.frame--photo of another section lie in one place: the card runs out of its section, which is shorter than what it holds  [narrow-320-02-collide.jpg]
+       fix: on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  WARN empty-visual           PASS hero-fill              FAIL flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            WARN nav                    PASS nav-covers             
+  FAIL spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           FAIL collide                
+  PASS tap-size               FAIL row-gap                WARN cut-text               
+  PASS fold-cut               PASS marquee                WARN scroll-linked          
+  WARN scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  FAIL no-visual              FAIL text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  WARN cta                    PASS pricing-tiers          WARN copy-headline          
+  PASS copy-fact              PASS copy-headings          PASS copy-buttons           
+  PASS copy-actions           FAIL heading-scale          FAIL stagger                
+  PASS top-stagger            FAIL off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  FAIL contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           PASS proximity              
+  PASS hole                   PASS links                  PASS forms                  
+  FAIL photo-upscale          PASS photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  PASS hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  FAIL phone-number           PASS hero-screen            FAIL section-height         
+  FAIL section-air            FAIL one-section            PASS one-heading            
+  FAIL container-edges        FAIL row-lines              FAIL split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           WARN empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  91 FAIL  56 WARN  (crops and report.json in /Users/admin/filterro-lebanon/dist/.taste-skill/consistency)

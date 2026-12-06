@@ -1,0 +1,68 @@
+/* page CSS for نقاء RO: only what the kit lacks: right-to-left, the Arabic face, the WhatsApp mark,
+   the towns list and one --p-h for the steps panels. */
+
+/* Arabic: the Arabic face first, and no tracking (letter-spacing breaks Arabic joins) */
+html[lang="ar"] {
+  --font-display: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --display-tracking: 0; --display-tracking-xl: 0;
+}
+html[lang="ar"] :is(h1, h2, h3, .t-lead, .hero__lead, .btn, .nav__logo, .mo-wh__text) { letter-spacing: 0; }
+html[lang="ar"] body { line-height: 1.7; }
+
+/* right-to-left: the kit sets a few edges by physical side */
+[dir="rtl"] .rows__value { text-align: left; }
+[dir="rtl"] .ly-float { left: auto; right: var(--s-5); }
+.footer__legal { text-align: start; }
+
+/* the real WhatsApp mark inside the buttons that open WhatsApp */
+.btn .wa-ic { width: 20px; height: 20px; flex: none; margin-inline-end: var(--s-2); }
+.btn--xl .wa-ic { width: 28px; height: 28px; }
+.btn:has(.wa-ic) { display: inline-flex; align-items: center; }
+
+/* the wordmark: the Arabic name and the Latin RO in one face */
+.nav__logo { font-family: var(--font-display); font-weight: 600; }
+
+/* steps: one panel height for the row */
+#steps .panel { --p-h: 300px; height: var(--p-h); overflow: hidden; padding: 0; }
+#steps .panel > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { #steps .panel { --p-h: 220px; } }
+@media (max-width: 639px) { #steps .panel { --p-h: 180px; } }
+
+/* the towns: three short columns of plain names */
+.towns { list-style: none; margin-bottom: 0; margin-inline: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+         gap: var(--s-3) var(--s-5); font-size: var(--t-body); }
+.towns li { padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+.area-hours .hours { margin-top: var(--s-2); }
+@media (max-width: 639px) { .towns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* the area photograph at 4:3 beside the towns, never stretched taller than its file */
+#area .frame { aspect-ratio: 4 / 3; height: auto; }
+#faq .frame { aspect-ratio: 4 / 3; height: auto; margin-top: var(--s-6); }
+
+/* FAQ questions at the card-title size, so every h3 on the page is one size */
+.faq .faq__item > h3 { font-size: var(--t-card); }
+
+/* 1024-1279: the three steps stay one row of three */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #steps .grid > .card.span-4:has(> .panel) { grid-column: auto / span 4; }
+}
+
+/* the tablet held upright (640-1023): stacked, these sections need two screens */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #services, #steps, #area, #faq { --h: 2; }
+  /* the photographs take a square frame there, so the two screens hold more picture than ground */
+  #area .frame, #services .frame { aspect-ratio: 1 / 1; height: auto; flex: none; }
+  .towns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* the phone: two screens for the stacked sections */
+@media (max-width: 639px) {
+  #services, #steps, #area, #faq { --hm: 2; }
+}
+
+/* the client's logo: a round mark with its own name, at 56px in the 72px bar */
+.nav__logo img.brand-logo { height: 56px; width: 56px; display: block; }
+@media (max-width: 639px) { .nav__logo img.brand-logo { height: 48px; width: 48px; } }
+/* the footer is dark: the logo sits on a white disc, as it was drawn */
+.footer__logo { align-self: start; }
+.footer__logo img.brand-logo { height: 96px; width: 96px; padding: 6px; background: #fff; border-radius: 50%; }

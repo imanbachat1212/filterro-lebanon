@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "service",
+ "category": "تركيب فلاتر مياه RO",
+ "primary": "راسلنا على واتساب",
+ "rounds": 3,
+ "start": "2026-12-06T14:07:53.914Z",
+ "by": "gate.mjs --start"
+}
