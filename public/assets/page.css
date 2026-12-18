@@ -11,6 +11,8 @@
   --font-display: "Montserrat", "Cairo", system-ui, sans-serif;
   --font-text: "Montserrat", "Cairo", system-ui, sans-serif;
   --display-weight: 700;
+  /* every button and button-style link is a pill; icon-only buttons are circles */
+  --radius-pill: 999px;
 }
 html[lang="ar"] { --display-tracking: 0; --display-tracking-xl: 0; }
 html[lang="ar"] :is(h1, h2, h3, .t-lead, .hero__lead, .btn, .nav__logo) { letter-spacing: 0; }
@@ -21,10 +23,23 @@ html[lang="ar"] :is(h1, h2) { line-height: 1.3; }
 html { scroll-padding-top: calc(var(--nav) + var(--s-4)); }
 a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(22, 104, 199, .15); }
 
+/* pills: one shape for everything you press. The kit's button radius (--r-btn) takes the pill, so the
+   WhatsApp buttons, the secondary button, the header button, the phone bar and the skip link all follow;
+   the language switch joins them on a 44px tap height. Cards, photos and the canvases keep their corners. */
+html[data-buttons] { --r-btn: var(--radius-pill); }
+.nav__actions > .nav__link[hreflang] { min-height: 44px; border-radius: var(--radius-pill); }
+.nav__toggle, .motion-toggle { border-radius: 50%; aspect-ratio: 1; }
+/* the focus ring and the tap highlight take the same shape: the kit's ring squares its corners to 2px, so
+   the pills keep theirs, and the tap shows a rounded ring of its own in place of the browser's box */
+:is(.btn, .skip-link, .nav__actions > .nav__link[hreflang]):focus-visible { border-radius: var(--radius-pill); }
+:is(.nav__toggle, .motion-toggle):focus-visible { border-radius: 50%; }
+:is(.btn, .nav__toggle, .motion-toggle, .nav__actions > .nav__link[hreflang]) { -webkit-tap-highlight-color: transparent; }
+:is(.btn, .nav__toggle, .motion-toggle, .nav__actions > .nav__link[hreflang]):active { box-shadow: 0 0 0 4px rgba(22, 104, 199, .18); }
+
 /* the pause button for the 3D motion: a small round control in the bottom corner */
 .motion-toggle {
   position: fixed; z-index: 60; inset-inline-start: var(--s-4); bottom: calc(var(--bar) + var(--s-4));
-  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
   border: 1px solid rgba(11, 47, 107, .15); background: rgba(255, 255, 255, .92); color: var(--navy);
   box-shadow: 0 6px 18px rgba(11, 47, 107, .16); transition: background-color .2s, color .2s;
 }
@@ -222,7 +237,10 @@ html main > section.section.ro { height: 700svh; min-height: 0; padding: 0; back
 }
 .cta-phone:hover { color: var(--sky); }
 .cta3d.is-armed:not(.is-splashed) .cta-phone { opacity: 0; transform: scale(.55); }
-.closing__cta.cta3d > .btn--xl { align-self: center; width: min(100%, 560px); justify-content: center; }
+.closing__cta.cta3d > .btn--xl { align-self: center; width: min(100%, 560px); justify-content: center; flex-shrink: 0; }
+/* the closing's one column never grows past the screen: the 12-column link grid inside it would otherwise
+   size it to its longest English line and widen a 320px phone */
+footer.closing > .wrap { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------------------------------------------------------------- static mode */
 html.is-static .glass-stage { position: absolute; top: 0; left: 0; right: 0; height: 100svh; margin: 0; }
