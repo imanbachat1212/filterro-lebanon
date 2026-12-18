@@ -8,7 +8,6 @@ const scenes = {
   glass: () => import('./GlassScene'),
   ro: () => import('./ROSystemScene'),
   services: () => import('./ServiceIcons'),
-  drop: () => import('./DropScene'),
 }
 
 export async function mount(host: HTMLElement, q: Quality, still: string | null) {

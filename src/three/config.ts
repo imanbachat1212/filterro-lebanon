@@ -25,7 +25,6 @@ export const PARTICLES = {
   bubbles: { high: 70, low: 26 },
   dirt: { high: 240, low: 90 },      // in the cloudy glass
   trapped: { high: 44, low: 18 },    // per RO stage
-  splash: { high: 48, low: 22 },     // droplets in the final splash
 }
 
 // Speeds (1 = as designed). Lower to calm the page, raise to liven it.
@@ -36,6 +35,4 @@ export const SPEED = {
   bubbleRise: 0.32,    // units a second
   flow: 1,             // water dashes in the RO pipes
   scrollEase: 4,       // how quickly the scenes catch up with the scroll (higher = snappier)
-  dropFall: 0.85,      // seconds the final drop takes to fall
-  ripple: 4,           // seconds between the idle ripples under the phone number
 }

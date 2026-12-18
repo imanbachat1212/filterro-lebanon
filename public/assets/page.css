@@ -247,18 +247,9 @@ html main > section.section.ro { height: 700svh; min-height: 0; padding: 0; back
   #services, #steps, #area, #faq { --hm: 2; }
 }
 
-/* ---------------------------------------------------------------- 5. the closing call: the drop and the number */
-.closing__cta.cta3d { align-items: center; text-align: center; gap: var(--s-4); }
+/* ---------------------------------------------------------------- 5. the closing call */
+.closing__cta.cta3d { align-items: center; justify-content: center; text-align: center; gap: var(--s-4); }
 .cta3d h2 { margin-inline: auto; }
-.cta-splash { position: relative; width: 100%; max-width: 760px; height: clamp(200px, 30svh, 320px); display: grid; place-items: center; }
-.cta-splash .scene--drop { position: absolute; inset: 0; }
-.cta-phone {
-  position: relative; z-index: 1; font: 700 clamp(34px, 10.5vw, 96px)/1 "Montserrat", system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap;
-  color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 12px;
-  transition: transform .7s cubic-bezier(.2, 1.5, .4, 1), opacity .35s ease, color .2s;
-}
-.cta-phone:hover { color: var(--sky); }
-.cta3d.is-armed:not(.is-splashed) .cta-phone { opacity: 0; transform: scale(.55); }
 /* the closing's one column never grows past the screen: the 12-column link grid inside it would otherwise
    size it to its longest English line and widen a 320px phone */
 footer.closing > .wrap { grid-template-columns: minmax(0, 1fr); }

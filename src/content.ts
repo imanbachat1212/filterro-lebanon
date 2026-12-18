@@ -6,8 +6,6 @@ export type Lang = 'ar' | 'en'
 // WhatsApp needs the international number without the trunk 0: 03 589 196 is +961 3 589 196.
 const WA_NUMBER = '9613589196'
 const waText = (t: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`
-export const TEL_HREF = 'tel:+9613589196'
-export const PHONE = '03 589 196'
 
 export interface Step { title: string; line: string; img: string; alt: string; pos?: string }
 export interface Qa { q: string; a: string }
@@ -36,13 +34,13 @@ export interface Copy {
   steps: { h2: string; muted: string; items: Step[] }
   area: { h2: string; line: string; limit: string; towns: string[]; hoursTitle: string; days: string; hours: string; alt: string }
   faq: { h2: string; line: string; items: Qa[]; alt: string }
-  close: { h2: string; line: string; phoneLabel: string }
+  close: { h2: string; line: string }
   footer: {
     lede: string
     colServices: string
     colPage: string
     colContact: string
-    links: { install: string; maintain: string }
+    links: { install: string; maintain: string; whatsapp: string }
     credits: string
   }
   motion: { pause: string; play: string }
@@ -131,14 +129,13 @@ export const copy: Record<Lang, Copy> = {
     close: {
       h2: 'اطلب فلترك اليوم',
       line: 'نعمل من الاثنين إلى السبت، 8 صباحاً حتى 7 مساءً',
-      phoneLabel: 'اتصل بنا',
     },
     footer: {
       lede: 'تركيب وصيانة فلاتر مياه RO للبيوت في شمال لبنان.',
       colServices: 'الخدمات',
       colPage: 'الصفحة',
       colContact: 'تواصل',
-      links: { install: 'التركيب', maintain: 'الصيانة' },
+      links: { install: 'التركيب', maintain: 'الصيانة', whatsapp: 'واتساب' },
       credits: 'الصور من ويكيميديا كومنز',
     },
     motion: { pause: 'إيقاف الحركة', play: 'تشغيل الحركة' },
@@ -226,14 +223,13 @@ export const copy: Record<Lang, Copy> = {
     close: {
       h2: 'Order your filter today',
       line: 'Open Monday to Saturday, 8 am to 7 pm',
-      phoneLabel: 'Call us',
     },
     footer: {
       lede: 'RO water filter installation and service for homes in North Lebanon.',
       colServices: 'Services',
       colPage: 'This page',
       colContact: 'Contact',
-      links: { install: 'Installation', maintain: 'Maintenance' },
+      links: { install: 'Installation', maintain: 'Maintenance', whatsapp: 'WhatsApp' },
       credits: 'Photographs via Wikimedia Commons',
     },
     motion: { pause: 'Pause animation', play: 'Play animation' },

@@ -1,9 +1,9 @@
-import { copy, TEL_HREF, PHONE, type Lang } from './content'
+import { copy, type Lang } from './content'
 
 /*
   type: service (RO water filter installation in North Lebanon), with the client's 3D brief on top:
   a glass of water (hero, then cloudy to clear), the five-stage filter (scroll-driven), 3D icons on
-  the service cards, a splashing drop in the closing call to action. All 3D is in src/three and
+  the service cards. All 3D is in src/three and
   loads on its own; every word here is real HTML, rendered at build time.
   palette: the client's (navy #0B2F6B, blue #1668C7, sky #3BAEF0, ice #EAF5FC), type: Cairo + Montserrat
 */
@@ -268,10 +268,6 @@ export default function App({ lang }: { lang: Lang }) {
           <div className="closing__cta cta3d">
             <h2 id="close-h">{c.close.h2}</h2>
             <p className="t-small muted">{c.close.line}</p>
-            <div className="cta-splash">
-              <Scene name="drop" />
-              <a className="cta-phone" href={TEL_HREF} dir="ltr" translate="no" aria-label={`${c.close.phoneLabel}: ${PHONE}`}>{PHONE}</a>
-            </div>
           </div>
           <div className="closing__links">
             <div className="grid">
@@ -289,7 +285,7 @@ export default function App({ lang }: { lang: Lang }) {
                 <li><a href="#faq">{c.nav.faq}</a></li>
               </ul></div>
               <div className="span-2 footer__col"><h3>{c.footer.colContact}</h3><ul>
-                <li><a href={TEL_HREF} dir="ltr" translate="no">{PHONE}</a></li>
+                <li><a href={c.waHref} target="_blank" rel="noopener">{c.footer.links.whatsapp}</a></li>
                 <li><a href={c.otherLang.href} hrefLang={c.otherLang.hreflang} lang={c.otherLang.hreflang}>{c.otherLang.label}</a></li>
               </ul></div>
             </div>
