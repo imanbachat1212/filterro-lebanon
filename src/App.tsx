@@ -14,11 +14,11 @@ const WIDTHS: Record<string, number[]> = {
   f43332401: [500, 960],
   f196043605: [500, 960, 1280],
   f39575301: [500, 960, 1280],
-  f92870257: [500, 960, 1280],
+  f92870259: [500, 960, 1280],
 }
 // each file's size (the largest), so the browser reserves the right box before it loads
 const SIZE: Record<string, [number, number]> = {
-  f197019690: [960, 1438], f43332401: [960, 1707], f196043605: [1280, 1917], f39575301: [1280, 960], f92870257: [1280, 719],
+  f197019690: [960, 1438], f43332401: [960, 1707], f196043605: [1280, 1917], f39575301: [1280, 960], f92870259: [1280, 719],
 }
 
 function photo(id: string) {
@@ -237,7 +237,7 @@ export default function App({ lang }: { lang: Lang }) {
                 </div>
               </div>
               <div className="frame frame--photo span-6 start-7">
-                <Img id="f92870257" alt={c.area.alt} sizes="(max-width: 1023px) 100vw, 640px" pos="40% 60%" />
+                <Img id="f92870259" alt={c.area.alt} sizes="(max-width: 1023px) 100vw, 640px" pos="50% 55%" />
               </div>
             </div>
           </div>

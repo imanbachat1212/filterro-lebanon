@@ -112,7 +112,7 @@ export const copy: Record<Lang, Copy> = {
       hoursTitle: 'ساعات العمل',
       days: 'الاثنين إلى السبت',
       hours: '8:00 – 19:00',
-      alt: 'مباني طرابلس من الأعلى باتجاه البحر',
+      alt: 'قلعة طرابلس تطل على المدينة والبحر',
     },
     faq: {
       h2: 'أسئلة عن فلاتر RO',
@@ -206,7 +206,7 @@ export const copy: Record<Lang, Copy> = {
       hoursTitle: 'Opening hours',
       days: 'Monday to Saturday',
       hours: '8:00 – 19:00',
-      alt: 'Tripoli’s buildings seen from above, towards the sea',
+      alt: 'Tripoli’s citadel looking over the city to the sea',
     },
     faq: {
       h2: 'Questions about RO filters',
