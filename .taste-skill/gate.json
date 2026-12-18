@@ -100,6 +100,46 @@
    "decision": "allow",
    "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
    "stopHookActive": false
+  },
+  {
+   "at": "2026-12-18T20:47:04.518Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-18T20:48:24.814Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-18T20:49:01.666Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-18T20:52:57.463Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-18T20:55:41.479Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
+   "stopHookActive": false
   }
  ],
  "max": 3,
