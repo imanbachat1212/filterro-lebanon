@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import App, { ActionBar, MotionToggle } from './App'
+import App, { WhatsAppFloat, MotionToggle } from './App'
 import { copy, type Lang } from './content'
 
 // Build-time render: the finished page goes straight into the HTML, so it reads and ranks without
@@ -12,7 +12,7 @@ export function render(lang: Lang) {
   }
   return {
     page: renderToStaticMarkup(<App lang={lang} />),
-    bar: renderToStaticMarkup(<ActionBar lang={lang} />) + renderToStaticMarkup(<MotionToggle lang={lang} />),
+    bar: renderToStaticMarkup(<WhatsAppFloat lang={lang} />) + renderToStaticMarkup(<MotionToggle lang={lang} />),
     faq: JSON.stringify(faq),
   }
 }

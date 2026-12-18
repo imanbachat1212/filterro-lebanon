@@ -36,9 +36,9 @@ html[data-buttons] { --r-btn: var(--radius-pill); }
 :is(.btn, .nav__toggle, .motion-toggle, .nav__actions > .nav__link[hreflang]) { -webkit-tap-highlight-color: transparent; }
 :is(.btn, .nav__toggle, .motion-toggle, .nav__actions > .nav__link[hreflang]):active { box-shadow: 0 0 0 4px rgba(22, 104, 199, .18); }
 
-/* the pause button for the 3D motion: a small round control in the bottom corner */
+/* the pause button for the 3D motion: a small round control in the bottom-left corner (the WhatsApp button holds the right) */
 .motion-toggle {
-  position: fixed; z-index: 60; inset-inline-start: var(--s-4); bottom: calc(var(--bar) + var(--s-4));
+  position: fixed; z-index: 60; left: var(--s-4); bottom: calc(var(--bar) + var(--s-4));
   display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
   border: 1px solid rgba(11, 47, 107, .15); background: rgba(255, 255, 255, .92); color: var(--navy);
   box-shadow: 0 6px 18px rgba(11, 47, 107, .16); transition: background-color .2s, color .2s;
@@ -48,13 +48,35 @@ html[data-buttons] { --r-btn: var(--radius-pill); }
 .motion-toggle__play, .motion-paused .motion-toggle__pause { display: none; }
 .motion-paused .motion-toggle__play { display: block; }
 
+/* the floating WhatsApp button: a circle fixed at the bottom right of every page, at every size, above
+   the 3D and the header. It replaces the phone's bottom bar, so the header keeps no WhatsApp button of
+   its own on a phone or tablet (the open menu still has one). */
+.wa-float {
+  position: fixed; z-index: 70; right: max(var(--s-4), env(safe-area-inset-right)); bottom: max(var(--s-4), env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--blue); box-shadow: 0 10px 28px rgba(11, 47, 107, .28);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.wa-float img { width: 32px; height: 32px; }
+.wa-float:hover { background: var(--navy); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(11, 47, 107, .32); }
+.wa-float:active { transform: scale(.95); box-shadow: 0 0 0 4px rgba(22, 104, 199, .25), 0 6px 18px rgba(11, 47, 107, .28); }
+.wa-float:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 50%; }
+@media (max-width: 639px) { .wa-float { width: 56px; height: 56px; } .wa-float img { width: 30px; height: 30px; } }
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+}
+/* the footer's last line scrolls clear of the two floating buttons */
+footer.closing .footer__legal { padding-bottom: 80px; }
+@media (prefers-reduced-motion: reduce) { .wa-float, .wa-float:hover, .wa-float:active { transition: none; transform: none; } }
+
 /* right-to-left: the kit sets a few edges by physical side */
 [dir="rtl"] .rows__value { text-align: left; }
 .footer__legal { text-align: start; }
 
 /* the WhatsApp mark inside the buttons that open WhatsApp */
 .btn .wa-ic { width: 20px; height: 20px; flex: none; margin-inline-end: var(--s-2); }
-.btn--xl .wa-ic { width: 28px; height: 28px; }
 .btn:has(.wa-ic) { display: inline-flex; align-items: center; }
 
 /* the client's logo: a round mark with its own name, 56px in the 72px bar; on the dark footer, a white disc */
@@ -237,7 +259,6 @@ html main > section.section.ro { height: 700svh; min-height: 0; padding: 0; back
 }
 .cta-phone:hover { color: var(--sky); }
 .cta3d.is-armed:not(.is-splashed) .cta-phone { opacity: 0; transform: scale(.55); }
-.closing__cta.cta3d > .btn--xl { align-self: center; width: min(100%, 560px); justify-content: center; flex-shrink: 0; }
 /* the closing's one column never grows past the screen: the 12-column link grid inside it would otherwise
    size it to its longest English line and widen a 320px phone */
 footer.closing > .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -274,4 +295,4 @@ html[data-still="ro"] .scene--ro { background: var(--navy); }
 html[data-still] .scene__gl { transition: none; }
 html[data-still="icon-0"] .svc-card:nth-of-type(1) .svc-icon, html[data-still="icon-1"] .svc-card:nth-of-type(2) .svc-icon,
 html[data-still="icon-2"] .svc-card:nth-of-type(3) .svc-icon { position: fixed; inset: 0; width: 100vw; height: 100vh; margin: 0; }
-html[data-still] .nav, html[data-still] .actionbar, html[data-still] .motion-toggle { display: none; }
+html[data-still] .nav, html[data-still] .wa-float, html[data-still] .motion-toggle { display: none; }

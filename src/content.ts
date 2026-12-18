@@ -45,7 +45,6 @@ export interface Copy {
     links: { install: string; maintain: string }
     credits: string
   }
-  bar: string
   motion: { pause: string; play: string }
 }
 
@@ -142,7 +141,6 @@ export const copy: Record<Lang, Copy> = {
       links: { install: 'التركيب', maintain: 'الصيانة' },
       credits: 'الصور من ويكيميديا كومنز',
     },
-    bar: 'إجراءات سريعة',
     motion: { pause: 'إيقاف الحركة', play: 'تشغيل الحركة' },
   },
 
@@ -238,7 +236,6 @@ export const copy: Record<Lang, Copy> = {
       links: { install: 'Installation', maintain: 'Maintenance' },
       credits: 'Photographs via Wikimedia Commons',
     },
-    bar: 'Quick actions',
     motion: { pause: 'Pause animation', play: 'Play animation' },
   },
 }

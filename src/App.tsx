@@ -71,13 +71,13 @@ export function MotionToggle({ lang }: { lang: Lang }) {
   )
 }
 
-// The phone's action bar: system.js looks for body > nav.actionbar, so it is rendered beside the app.
-export function ActionBar({ lang }: { lang: Lang }) {
+// The floating WhatsApp button: fixed at the bottom right on every screen size, on top of the whole page.
+export function WhatsAppFloat({ lang }: { lang: Lang }) {
   const c = copy[lang]
   return (
-    <nav className="actionbar" aria-label={c.bar}>
-      <a className="btn btn--primary" href={c.waHref} target="_blank" rel="noopener"><WaIcon />{c.action}</a>
-    </nav>
+    <a className="wa-float" href={c.waHref} target="_blank" rel="noopener" aria-label={c.action} title={c.action}>
+      <img src="/assets/icons/whatsapp.svg" alt="" width="30" height="30" />
+    </a>
   )
 }
 
@@ -272,7 +272,6 @@ export default function App({ lang }: { lang: Lang }) {
               <Scene name="drop" />
               <a className="cta-phone" href={TEL_HREF} dir="ltr" translate="no" aria-label={`${c.close.phoneLabel}: ${PHONE}`}>{PHONE}</a>
             </div>
-            <a className="btn btn--primary btn--xl" {...wa}><WaIcon />{c.action}</a>
           </div>
           <div className="closing__links">
             <div className="grid">
