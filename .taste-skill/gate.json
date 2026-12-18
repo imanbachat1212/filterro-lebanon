@@ -60,6 +60,22 @@
    "stopHookActive": false,
    "decision": "allow",
    "reason": "checks crashed (consistency.mjs gave no report (exit 1: Error: Node 22+ is required (no built-in WebSocket in v20.20.2)); check.mjs could not run (exit 2: check"
+  },
+  {
+   "at": "2026-12-18T17:55:28.969Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-18T18:47:58.253Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the build has been idle over 24 hours; stop allowed (gate.mjs --start re-arms it)",
+   "stopHookActive": false
   }
  ],
  "max": 3,

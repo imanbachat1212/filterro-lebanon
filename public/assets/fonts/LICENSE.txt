@@ -1,0 +1,4 @@
+Cairo (c) The Cairo Project Authors, https://github.com/Gue3bara/Cairo
+Montserrat (c) The Montserrat Project Authors, https://github.com/JulietaUla/Montserrat
+Both fonts are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+Files taken from Google Fonts (Cairo v31, Montserrat v31), unmodified.
